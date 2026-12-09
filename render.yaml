@@ -1,0 +1,21 @@
+# Render Blueprint: free web service for the backend.
+# In Render dashboard: New > Blueprint > connect this repo. Then fill the env vars marked sync:false.
+services:
+  - type: web
+    name: bidbazaar-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MONGODB_URI
+        sync: false # paste your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false # your Netlify URL, e.g. https://bidbazaar.netlify.app
+      - key: SIMULATED_BIDDERS
+        value: "true" # demo rival bidders; set "false" for a real store

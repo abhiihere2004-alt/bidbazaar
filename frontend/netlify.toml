@@ -1,0 +1,9 @@
+# Use this if you set Netlify's base directory to "frontend".
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,11 @@
+# Netlify: frontend only. In Netlify dashboard set Base directory = frontend,
+# or deploy this repo root with these settings. Set env var VITE_API_URL to your Render backend URL.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
