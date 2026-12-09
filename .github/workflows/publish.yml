@@ -1,0 +1,26 @@
+name: Publish BidBazaar
+on:
+  push:
+    paths:
+      - "BidBazaar_Code.zip"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract BidBazaar package to repository root
+        run: |
+          set -e
+          unzip -o BidBazaar_Code.zip
+          test -d bidbazaar-deploy
+          cp -a bidbazaar-deploy/. .
+          rm -rf bidbazaar-deploy BidBazaar_Code.zip __MACOSX .github/workflows/publish.yml
+          find . -path ./.git -prune -o -type f -print | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git status --short
+          git commit -m "BidBazaar live bidding store — full-stack free deployment package"
+          git push
